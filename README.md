@@ -1,220 +1,74 @@
-# ElevateLab-Task03
-# Modern Books REST API
-
-A modern, well-structured REST API for managing books with layered architecture.
-
-##  Project Structure
-
-```
-modern-books-api/
-├── server.js                    # Main entry point
-├── package.json                 # Dependencies
-├── .gitignore                   # Git ignore rules
-├── controllers/
-│   └── bookController.js        # HTTP request handlers
-├── services/
-│   └── bookService.js           # Business logic layer
-├── models/
-│   └── bookModel.js             # Data model and seed data
-├── routes/
-│   └── bookRoutes.js            # Route definitions
-├── middleware/
-│   ├── errorHandler.js          # Error handling middleware
-│   ├── requestLogger.js         # Request logging
-│   └── validators.js            # Input validation
-└── utils/
-    └── AppError.js              # Custom error class
-```
-
-##  Getting Started
-
-### Prerequisites
-- Node.js >= 18.0.0
-
-### Installation
-
-1. Install dependencies:
+# Books REST API
+A RESTful backend application for managing a collection of
+books, developed using Node.js and Express.js as part of
+the Elevate Labs development tasks.
+## Features
+- Create, retrieve, update and delete book records
+- Search books by title and author
+- Automatic sequential ID generation
+- Duplicate record detection
+- JSON request processing
+- HTTP status codes and error handling
+- Request logging middleware
+## Technology Stack
+- Node.js
+- Express.js
+- JavaScript
+- REST API
+- JSON
+- Git and GitHub
+## API Endpoints
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /books | Retrieve all books |
+| GET | /books/search | Search by title or author |
+| POST | /books | Create a book |
+| PUT | /books/:id | Update a book |
+| DELETE | /books/:id | Delete a book |
+## Installation
 ```bash
-npm install
+git clone https://github.com/sagar874-btech/books-rest-api.git
+cd books-rest-api
+npm ci
+node server.js
 ```
-
-2. Run the server:
-```bash
-npm start
-```
-
-3. For development (with auto-reload):
-```bash
-npm run dev
-```
-
-The server will start on `http://localhost:3000`
-
-## 📡 API Endpoints
-
-### Base URL
-```
-http://localhost:3000/api/v1
-```
-
-### Endpoints
-
-#### Health Check
-```http
-GET /health
-```
-
-#### Get All Books
-```http
-GET /api/v1/books
-```
-
-**Response:**
+The API runs at http://localhost:3000.
+## Example Request
+POST /books
 ```json
 {
-  "success": true,
-  "count": 2,
-  "data": [
-    {
-      "id": 1,
-      "title": "The Alchemist",
-      "author": "Paulo Coelho",
-      "createdAt": "2024-11-24T10:00:00.000Z"
-    }
-  ]
+  "title": "Clean Code",
+  "author": "Robert C. Martin"
 }
 ```
-
-#### Search Books
-```http
-GET /api/v1/books/search?title=Alchemist
-GET /api/v1/books/search?author=Paulo
-GET /api/v1/books/search?title=Atomic&author=Clear
+## HTTP Status Codes
+| Code | Description |
+|------|-------------|
+| 200 | Successful request |
+| 201 | Book created |
+| 400 | Missing required fields |
+| 404 | Book not found |
+| 409 | Duplicate record |
+| 500 | Internal server error |
+## Project Structure
+```text
+books-rest-api/
+├── server.js
+├── package.json
+├── package-lock.json
+└── README.md
 ```
-
-**Response:**
-```json
-{
-  "success": true,
-  "count": 1,
-  "data": [...]
-}
-```
-
-#### Create Book
-```http
-POST /api/v1/books
-Content-Type: application/json
-
-{
-  "title": "The Great Gatsby",
-  "author": "F. Scott Fitzgerald"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Book created successfully",
-  "data": {
-    "id": 3,
-    "title": "The Great Gatsby",
-    "author": "F. Scott Fitzgerald",
-    "createdAt": "2024-11-24T10:05:00.000Z"
-  }
-}
-```
-
-#### Update Book
-```http
-PUT /api/v1/books/1
-Content-Type: application/json
-
-{
-  "title": "Updated Title",
-  "author": "Updated Author"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Book updated successfully",
-  "data": {
-    "id": 1,
-    "title": "Updated Title",
-    "author": "Updated Author",
-    "createdAt": "2024-11-24T10:00:00.000Z",
-    "updatedAt": "2024-11-24T10:10:00.000Z"
-  }
-}
-```
-
-#### Delete Book
-```http
-DELETE /api/v1/books/1
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Book deleted successfully",
-  "data": {
-    "id": 1,
-    "title": "The Alchemist",
-    "author": "Paulo Coelho"
-  }
-}
-```
-
-##  Error Responses
-
-All errors follow this format:
-
-```json
-{
-  "success": false,
-  "message": "Error message here"
-}
-```
-
-### Common Status Codes
-- `200` - Success
-- `201` - Created
-- `400` - Bad Request (validation error)
-- `404` - Not Found
-- `409` - Conflict (duplicate book)
-- `500` - Internal Server Error
-
-##  Architecture
-
-### Layered Architecture
-- **Controllers**: Handle HTTP requests/responses
-- **Services**: Contain business logic
-- **Models**: Define data structure
-- **Middleware**: Reusable request processing
-- **Utils**: Helper functions and classes
-
-### Benefits
--  Separation of concerns
--  Easy to test
--  Scalable structure
--  Clear dependencies
--  Maintainable code
-
-##  Differences from Original
-
-| Feature | Original | Modern |
-|---------|----------|--------|
-| Module System | CommonJS | ES6 Modules |
-| Architecture | Monolithic | Layered MVC |
-| File Structure | Single file | Multiple organized files |
-| Error Handling | Basic | Custom AppError class |
-| Validation | Inline | Middleware validators |
-| Response Format | Mixed | Standardized JSON |
-| API Versioning | No | `/api/v1` |
-| Timestamps | No | `createdAt`, `updatedAt` |
-| Health Check | No | Yes (`/health`) |
+## Current Limitations
+- Records are stored in memory.
+- Data resets when the server restarts.
+- Authentication is not implemented.
+- Input validation can be improved.
+## Future Enhancements
+- Persistent database integration
+- Authentication and authorization
+- Automated API testing
+- Swagger API documentation
+- Enhanced input validation
+## Author
+Sagar P
+GitHub: https://github.com/sagar874-btech
